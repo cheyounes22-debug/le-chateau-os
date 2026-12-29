@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Château — ROYAL VENUE OS | PMS &amp; Réservation</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EventVenue",
+    "name": "Le Château — Palais des Fêtes & Events",
+    "telephone": "+213550123456",
+    "email": "direction@lechateau-dz.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Route de l'Aéroport, Chéraga",
+      "addressLocality": "Alger",
+      "addressCountry": "DZ"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #090b10; --panel: #111520; --panel2: #171c2b;
+      --gold: #d4af37; --gold2: #f3d576; --blue: #2563eb;
+      --text: #f3f4f6; --muted: #9ca3af; --border: rgba(212,175,55,.25);
+      --ok: #10b981; --warn: #f59e0b; --err: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+    header { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(10px); background: rgba(9,11,16,.88); border-bottom: 1px solid var(--border); }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; font-weight: 900; color: #111; background: linear-gradient(135deg, var(--gold2), var(--gold)); }
+    .btn { border: 1px solid var(--border); background: var(--panel2); color: var(--text); padding: 9px 13px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: .88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #111; border: none; }
+    .btn-blue { background: var(--blue); color: #fff; border: none; }
+    .btn-sm { padding: 6px 10px; font-size: .8rem; }
+
+    .hero { padding: 38px 0 22px; display: grid; gap: 18px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.9rem); line-height: 1.15; }
+    .gold { color: var(--gold); }
+    .muted { color: var(--muted); }
+    .grid { display: grid; gap: 16px; }
+    .g-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    .g-4 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .kpi strong { display: block; font-size: 1.5rem; color: var(--gold); }
+    label { display: block; font-size: .83rem; color: #d1d5db; margin: 10px 0 5px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 10px; background: var(--panel2); border: 1px solid rgba(255,255,255,.12); color: var(--text); }
+    .row { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; font-size: .9rem; }
+    .pill { padding: 3px 9px; border-radius: 999px; font-size: .76rem; font-weight: 700; }
+    .ok { background: rgba(16,185,129,.18); color: #6ee7b7; }
+    .warn { background: rgba(245,158,11,.18); color: #fcd34d; }
+    .err { background: rgba(239,68,68,.18); color: #fca5a5; }
+
+    .pms-shell { margin: 28px 0 44px; background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+    .pin-box { max-width: 340px; margin: 14px auto; text-align: center; }
+    .dots { display: flex; justify-content: center; gap: 10px; margin: 14px 0; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--gold); }
+    .dot.on { background: var(--gold); }
+    .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .key { padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel2); color: var(--text); font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab.active { background: var(--gold); color: #111; border-color: var(--gold); }
+    table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid rgba(255,255,255,.08); text-align: left; }
+    th { color: var(--gold); }
+    iframe.map { width: 100%; height: 240px; border: 0; border-radius: 12px; margin-top: 10px; }
+    @media print { .no-print { display: none !important; } body { background: #fff; color: #000; } .card, .pms-shell { background: #fff; color: #000; border: 1px solid #000; } }
+  </style>
+</head>
+<body>
+  <header class="no-print">
+    <div class="wrap topbar">
+      <div class="brand">
+        <div class="logo">LC</div>
+        <div>
+          <strong>LE CHÂTEAU</strong>
+          <div class="muted" style="font-size:.74rem;">PALAIS DES FÊTES &amp; EVENTS • VENUE OS</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-sm" href="#booking">Réserver</a>
+        <a class="btn btn-sm btn-blue" href="#maps">Google Maps</a>
+        <button class="btn btn-sm btn-gold" onclick="document.getElementById('pms').scrollIntoView({behavior:'smooth'})">Administration (PIN 2026)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>L’EXCELLENCE DE <span class="gold">VOS GRANDS ÉVÉNEMENTS</span></h1>
+      <p class="muted" style="max-width:72ch;">
+        Système complet de gestion et réservation : moteur anti-double réservation, calcul HT / TVA 19% / Timbre,
+        ordres de service (BEO), WhatsApp, audit trail et sauvegarde JSON.
+      </p>
+      <div class="grid g-4">
+        <div class="card kpi"><strong id="kpiRevenue">0 DA</strong><span class="muted">CA HT estimé</span></div>
+        <div class="card kpi"><strong id="kpiBookings">0</strong><span class="muted">Dossiers actifs</span></div>
+        <div class="card kpi"><strong id="kpiSLA">98%</strong><span class="muted">Respect SLA</span></div>
+        <div class="card kpi"><strong>RBAC</strong><span class="muted">PIN + Audit Log</span></div>
+      </div>
+    </section>
+
+    <section id="booking" class="grid g-2">
+      <form class="card" onsubmit="createBooking(event)">
+        <h2 style="margin-bottom:8px;">Simulateur &amp; Demande de Réservation</h2>
+        <label>Client / Société</label>
+        <input id="bClient" required placeholder="Ex : Groupe Royal DZ" />
+        <label>Téléphone (WhatsApp)</label>
+        <input id="bPhone" required placeholder="0550 12 34 56" />
+        <div class="grid g-2" style="gap:10px;">
+          <div>
+            <label>Espace</label>
+            <select id="bHall" onchange="calcQuote()">
+              <option value="Salle Impériale" data-ht="380000">Salle Impériale (380 000 DA)</option>
+              <option value="Salon Royal" data-ht="210000">Salon Royal (210 000 DA)</option>
+            </select>
+          </div>
+          <div>
+            <label>Date</label>
+            <input id="bDate" type="date" required value="2026-08-15" />
+          </div>
+        </div>
+        <div class="grid g-2" style="gap:10px;">
+          <div>
+            <label>Cocktail d’accueil (invités)</label>
+            <input id="bCocktail" type="number" min="0" value="26" oninput="calcQuote()" />
+          </div>
+          <div>
+            <label>Photo &amp; Vidéo (DA HT)</label>
+            <input id="bMedia" type="number" min="0" value="55000" oninput="calcQuote()" />
+          </div>
+        </div>
+        <div class="card" style="margin-top:12px;background:var(--panel2);">
+          <div class="row"><span>Montant HT</span><strong id="qHT">0 DA</strong></div>
+          <div class="row"><span>TVA 19%</span><strong id="qTVA">0 DA</strong></div>
+          <div class="row"><span>Timbre fiscal</span><strong id="qStamp">2 500 DA</strong></div>
+          <div class="row" style="border-top:1px solid var(--border);padding-top:8px;"><span>Total TTC</span><strong class="gold" id="qTTC">0 DA</strong></div>
+        </div>
+        <div id="conflictMsg" class="muted" style="margin-top:8px;font-size:.85rem;"></div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center;margin-top:12px;" type="submit">Envoyer ma demande</button>
+      </form>
+
+      <div id="maps" class="card">
+        <h2>Google Maps &amp; Canaux Directs</h2>
+        <p class="muted" style="font-size:.9rem;margin-top:4px;">Route de l’Aéroport, Chéraga, Alger</p>
+        <iframe class="map" loading="lazy" src="https://www.google.com/maps?q=Cheraga,Algiers,Algeria&output=embed"></iframe>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <a class="btn btn-blue" target="_blank" rel="noopener" href="https://maps.google.com/?q=Cheraga,Algiers,Algeria">Ouvrir dans Google Maps</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/213550123456">WhatsApp Direct</a>
+          <button class="btn" onclick="exportBackup()">Export JSON</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pms" class="pms-shell">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <div>
+          <h2 class="gold">ADMINISTRATION — PMS LE CHÂTEAU</h2>
+          <div class="muted" style="font-size:.84rem;">PIN démo : 2026 • Session persistante</div>
+        </div>
+        <button class="btn btn-sm no-print" id="lockBtn" style="display:none;" onclick="lock()">Verrouiller</button>
+      </div>
+
+      <div id="pinGate" class="pin-box">
+        <div class="muted" style="font-size:.9rem;">Saisissez le code PIN (2026)</div>
+        <div class="dots" id="dots"></div>
+        <div class="pad" id="pad"></div>
+        <div id="pinErr" class="pill err" style="display:none;margin-top:10px;">Code PIN incorrect</div>
+      </div>
+
+      <div id="pmsApp" style="display:none;">
+        <div class="tabs no-print">
+          <button class="btn btn-sm tab active" onclick="openTab('bookings',this)">Planning &amp; Contrats</button>
+          <button class="btn btn-sm tab" onclick="openTab('beo',this)">BEO / Opérations</button>
+          <button class="btn btn-sm tab" onclick="openTab('fiscal',this)">Facture DZ</button>
+          <button class="btn btn-sm tab" onclick="openTab('audit',this)">Audit Trail &amp; Backup</button>
+        </div>
+
+        <div id="t-bookings" style="overflow:auto;">
+          <table>
+            <thead><tr><th>Réf</th><th>Client</th><th>Espace</th><th>Date</th><th>HT</th><th>Statut</th><th>Action</th></tr></thead>
+            <tbody id="tblBookings"></tbody>
+          </table>
+        </div>
+
+        <div id="t-beo" style="display:none;" class="card">
+          <h3>Ordres de Service (BEO)</h3>
+          <div id="beoList" class="muted" style="margin-top:8px;"></div>
+        </div>
+
+        <div id="t-fiscal" style="display:none;" class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <strong class="gold">FACTURE FISCALE ALGÉRIE</strong>
+              <div class="muted" style="font-size:.82rem;">RC: 16/00-1234567B26 • NIF: 002616098765432</div>
+            </div>
+            <button class="btn btn-sm btn-gold no-print" onclick="window.print()">Imprimer / PDF</button>
+          </div>
+          <div id="invBox" style="margin-top:12px;"></div>
+        </div>
+
+        <div id="t-audit" style="display:none;" class="card">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <button class="btn btn-sm btn-gold" onclick="exportBackup()">Télécharger Backup JSON</button>
+            <label class="btn btn-sm" style="margin:0;cursor:pointer;">Importer JSON <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" /></label>
+          </div>
+          <ul id="auditList" style="padding-left:18px;font-size:.86rem;" class="muted"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const KEY = "lechateau_venue_os_v1", PIN = "2026", STAMP = 2500, COCKTAIL_RATE = 400;
+    const seed = {
+      bookings: [
+        { id: "LC-101", client: "Amine Mansouri", phone: "0551 22 33 44", hall: "Salle Impériale", date: "2026-07-18", ht: 380000, guests: 500, status: "Confirmé" },
+        { id: "LC-102", client: "Société Atlas DZ", phone: "0660 88 99 11", hall: "Salon Royal", date: "2026-09-05", ht: 210000, guests: 220, status: "Acompte 40%" }
+      ],
+      audit: ["Le Château Venue OS initialisé (RBAC + Fiscal DZ actif)"]
+    };
+    let db = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || structuredClone(seed); } catch { return structuredClone(seed); } })();
+    const save = () => { localStorage.setItem(KEY, JSON.stringify(db)); renderAll(); };
+    const fmt = n => `${Math.round(Number(n)||0).toLocaleString("fr-DZ")} DA`;
+
+    function calcQuote() {
+      const base = Number(document.getElementById("bHall").selectedOptions[0].dataset.ht);
+      const guests = Number(document.getElementById("bCocktail").value || 0);
+      const media = Number(document.getElementById("bMedia").value || 0);
+      const ht = base + guests * COCKTAIL_RATE + media;
+      const tva = ht * 0.19;
+      const ttc = ht + tva + STAMP;
+      qHT.textContent = fmt(ht); qTVA.textContent = fmt(tva); qStamp.textContent = fmt(STAMP); qTTC.textContent = fmt(ttc);
+      const date = document.getElementById("bDate").value;
+      const hall = document.getElementById("bHall").value;
+      const conflict = db.bookings.some(b => b.date === date && b.hall === hall);
+      conflictMsg.innerHTML = conflict ? `<span class="pill warn">Alerte : conflit potentiel sur ${hall} le ${date}</span>` : `<span class="pill ok">Créneau disponible</span>`;
+      return { ht, guests };
+    }
+
+    function createBooking(e) {
+      e.preventDefault();
+      const { ht, guests } = calcQuote();
+      const item = {
+        id: `LC-${100 + db.bookings.length + 1}`,
+        client: bClient.value.trim(),
+        phone: bPhone.value.trim(),
+        hall: bHall.value,
+        date: bDate.value,
+        ht, guests,
+        status: "En attente"
+      };
+      db.bookings.unshift(item);
+      db.audit.unshift(`${new Date().toLocaleTimeString()} — Création ${item.id} (${item.client})`);
+      save();
+      e.target.reset(); bDate.value = "2026-09-20"; calcQuote();
+    }
+
+    function cycleStatus(i) {
+      const flow = ["En attente", "Acompte 40%", "Confirmé", "Soldé"];
+      const cur = db.bookings[i].status;
+      db.bookings[i].status = flow[(flow.indexOf(cur) + 1) % flow.length];
+      db.audit.unshift(`${new Date().toLocaleTimeString()} — Statut ${db.bookings[i].id} → ${db.bookings[i].status}`);
+      save();
+    }
+
+    let buf = "";
+    const dotsEl = document.getElementById("dots"), padEl = document.getElementById("pad");
+    for (let i = 0; i < 4; i++) { const d = document.createElement("div"); d.className = "dot"; dotsEl.appendChild(d); }
+    const syncPin = () => [...dotsEl.children].forEach((d, i) => d.classList.toggle("on", i < buf.length));
+    const unlock = () => { sessionStorage.setItem("lc_auth","1"); pinGate.style.display="none"; pmsApp.style.display="block"; lockBtn.style.display="inline-flex"; renderAll(); };
+    const lock = () => { sessionStorage.removeItem("lc_auth"); buf=""; syncPin(); pmsApp.style.display="none"; pinGate.style.display="block"; lockBtn.style.display="none"; };
+    ["1","2","3","4","5","6","7","8","9","C","0","⌫"].forEach(k => {
+      const b = document.createElement("button"); b.className = "key"; b.textContent = k;
+      b.onclick = () => {
+        pinErr.style.display = "none";
+        if (k === "C") { buf = ""; syncPin(); return; }
+        if (k === "⌫") { buf = buf.slice(0,-1); syncPin(); return; }
+        if (buf.length >= 4) return;
+        buf += k; syncPin();
+        if (buf.length === 4) {
+          if (buf === PIN) unlock();
+          else { pinErr.style.display = "inline-block"; setTimeout(() => { buf=""; syncPin(); }, 600); }
+        }
+      };
+      padEl.appendChild(b);
+    });
+
+    function openTab(name, btn) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active")); btn.classList.add("active");
+      ["bookings","beo","fiscal","audit"].forEach(id => document.getElementById("t-"+id).style.display = id===name?"block":"none");
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "le-chateau-backup.json"; a.click();
+    }
+    function importBackup(e) {
+      const f = e.target.files[0]; if (!f) return;
+      f.text().then(txt => { db = JSON.parse(txt); save(); });
+    }
+
+    function renderAll() {
+      const totalHT = db.bookings.reduce((s, b) => s + Number(b.ht || 0), 0);
+      kpiRevenue.textContent = fmt(totalHT);
+      kpiBookings.textContent = db.bookings.length;
+      tblBookings.innerHTML = db.bookings.map((b, i) => `
+        <tr><td>${b.id}</td><td>${b.client}<br><span class="muted">${b.phone}</span></td><td>${b.hall}</td><td>${b.date}</td><td>${fmt(b.ht)}</td>
+        <td><span class="pill ${b.status==='Confirmé'||b.status==='Soldé'?'ok':'warn'}">${b.status}</span></td>
+        <td><button class="btn btn-sm" onclick="cycleStatus(${i})">Étape suivante</button></td></tr>
+      `).join("");
+      beoList.innerHTML = db.bookings.map(b => `<div class="row"><span><strong>${b.id}</strong> — ${b.client} (${b.hall})</span><span>${b.guests} invités • ${b.date}</span></div>`).join("");
+      const first = db.bookings[0] || { client: "-", hall: "-", ht: 0 };
+      const tva = first.ht * 0.19;
+      invBox.innerHTML = `<div class="row"><span>Client</span><strong>${first.client}</strong></div><div class="row"><span>HT</span><strong>${fmt(first.ht)}</strong></div><div class="row"><span>TVA 19%</span><strong>${fmt(tva)}</strong></div><div class="row"><span>Timbre</span><strong>${fmt(STAMP)}</strong></div><div class="row"><span>TTC</span><strong class="gold">${fmt(first.ht+tva+STAMP)}</strong></div>`;
+      auditList.innerHTML = db.audit.slice(0, 12).map(a => `<li>${a}</li>`).join("");
+    }
+
+    calcQuote(); renderAll();
+    if (sessionStorage.getItem("lc_auth") === "1") unlock();
+  </script>
+</body>
+</html>
